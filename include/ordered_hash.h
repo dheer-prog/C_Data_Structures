@@ -6,7 +6,7 @@
 #define XCAT(a,b) CAT(a,b)
 #endif 
 
-#define typeof(*ptr) map_type
+typedef typeof(*ptr) map_type
 
 typedef unsigned char uchar;
 #define left_rotate(x) do{\
@@ -48,6 +48,8 @@ typedef unsigned char uchar;
     x->parent=y;\
 }while(0); 
 
+ 
+
 #define rb_tree_create(name_rb,type_k,type_v) ({\
 typedef struct XCAT(name_map,__pair__){\
     type_k key;\
@@ -62,8 +64,7 @@ typedef struct name_rb{\
     uchar color;    \
     uchar init;\
     size_t count;\
-}name_rb;\
-create_ptr_checker();})\
+}name_rb;})
  
 #define rb_init(ptr)do{\
     ptr=(map_type*)(malloc(sizeof(map_type))); 
@@ -162,47 +163,14 @@ create_ptr_checker();})\
     __temp_new__->root=prev_ptr->root;\
     __r_b_property__(__temp_new__);\
 }while(0);
-#define get_right_min(ptr) ({
-    map_type* returner=ptr; 
-    while(returner->right!=NULL){
-        returner=returner->right; 
-    }
-    returner;
-})
-#define bst_erase(ptr,val) do{
-    uchar is_black=0; 
-    if(__builtin_types_compatible_p(typeof(ptr), typeof(val))){
 
-    } 
-    else{
-        _Static_assert(__builtin_types_compatible_p(map_type, typeof(val)),"WRONG DATA TYPE");\
-        map_type* must_delete=map_get(ptr,val);\
-        is_black=must_delete->color; 
-        if(must_delete->left==NULL){
-            if(must_delete->parent->left==must_delete){
-                must_delete->parent->left=must_delete->right;
-            }
-            else{
-                must_delete->parent->right=must_delete->right;
-            }
-            must_delete->right->parent=must_delete->parent; 
-            free(must_delete);
-            break;
-        }
-        else if(must_delete->right==NULL){
-            if(must_delete->parent->left==must_delete){
-                must_delete->parent->left=must_delete->left;
-            }
-            else{
-                must_delete->parent->right=must_delete->left;
-            }
-            must_delete->left->parent=must_delete->parent; 
-            free(must_delete); 
-            break; 
-        }
-        //TODO 
-        //NEED TO ADD while loop for bst erase
-    }
+
+static void* delete_node(void* ptr){
+    if()
+}
+#define bst_erase(ptr,val) do{
+    map_type* to_del=map_get(ptr,val); 
+    create_argmuent_parser(ptr); 
 }while(0); 
 
 #endif 

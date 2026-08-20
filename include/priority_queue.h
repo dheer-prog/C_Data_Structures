@@ -14,6 +14,11 @@ vec_init(ptr,50);\
 vec_push_back(ptr,maxer);\
 ptr=ptr+1;\
 }while(0);
+/*
+I have stored in order capacity,index,maxer 
+maxer==0 means min heap 
+maxer==1 mean max heap 
+*/
 
 #define p_push(ptr,val)\
 do{\
