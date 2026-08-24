@@ -13,9 +13,7 @@ It currently includes:
 
 ## Status
 
-This project is macro-heavy and appears to be designed around GNU C extensions such as `typeof` and statement expressions `({ ... })`.
-
-The most usable headers today are:
+The data structures which currently work are:
 
 - `d_array.h`
 - `d_list.h`
