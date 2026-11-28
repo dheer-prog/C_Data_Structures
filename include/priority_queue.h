@@ -26,11 +26,11 @@ do{\
     vec_push_back(ptr,val);\
     ptr++; \
     \
-    int i=ptr[-2]-2;\
+    int i=get_cap_ptr_val(ptr)-2;\
     while(i>=0){\
         int t=(i-1)/2;\
         if(t<0){break;}\
-        if(ptr[-1]==0){\
+        if(get_size_ptr_val(ptr)==0){\
             if(ptr[t]<=ptr[i]){\
                 break;\
             }\
@@ -53,17 +53,17 @@ do{\
     } \
 }while(0); 
 #define p_pop(ptr) do{\
-    ptr[0]=ptr[ptr[-2]-2];\
-    ptr[-2]--;\
+    ptr[0]=ptr[get_cap_ptr_val(ptr)-2];\
+    (*get_cap_ptr(ptr))--;\
     int i=0;\
-    if(ptr[-1]==0){\
-        while(i<(ptr[-2]-1)){\
+    if(get_size_ptr_val(ptr)==0){\
+        while(i<(get_cap_ptr_val(ptr)-1)){\
             int i1=(2*i)+1; \
             int i2=(2*i)+2;\
-            if(i1>=(ptr[-2]-1)){\
+            if(i1>=(get_cap_ptr_val(ptr)-1)){\
                 break;\
             }\
-            else if(i1<ptr[-2] && i2>=(ptr[-2]-1)){\
+            else if(i1<get_cap_ptr_val(ptr) && i2>=(get_cap_ptr_val(ptr)-1)){\
                 if(ptr[i]>ptr[i1]){\
                     SWAP(ptr[i],ptr[i1]);\
                 }\
@@ -86,13 +86,13 @@ do{\
         }\
     }\
     else{\
-        while(i<(ptr[-2]-1)){\
+        while(i<(get_cap_ptr_val(ptr)-1)){\
             int i1=(2*i)+1; \
             int i2=(2*i)+2;\
-            if(i1>=ptr[-2]){\
+            if(i1>=get_cap_ptr_val(ptr)){\
                 break;\
             }\
-            else if(i1<ptr[-2] && i2>=(ptr[-2]-1)){\
+            else if(i1<get_cap_ptr_val(ptr) && i2>=(get_cap_ptr_val(ptr)-1)){\
                 if(ptr[i]<ptr[i1]){\
                     SWAP(ptr[i],ptr[i1]);\
                 }\

@@ -2,32 +2,44 @@
 #ifndef D_ARR
 #define D_ARR
 #include<stdlib.h>
-/*
-The size and capacity values are stored in the array itself 
-so you'll have to take care of truncation for example for 
-if you have a char array of size greater than 128/256
-*/
- 
 
-/*
-prt[-1] is current index; 
-ptr[-2] is the maximum we can go to by default
-*/
+
+#ifndef type_checker_ptr 
+#define type_of(ptr) typeof(*ptr)
+#endif 
+/* get_size_ptr(ptr) points to the current size; get_cap_ptr(ptr) points to capacity. */
+#define get_cap_ptr(ptr)({\
+size_t* cap_header=(size_t *)ptr-2; \
+cap_header; \
+})
+#define get_size_ptr(ptr)({\
+size_t* size_header=(size_t *)ptr-1; \
+size_header; \
+})
+#define get_cap_ptr_val(ptr)({\
+size_t* cap_header=(size_t *)ptr-2; \
+*cap_header; \
+})
+#define get_size_ptr_val(ptr)({\
+size_t* size_header=(size_t *)ptr-1; \
+*size_header; \
+})
+
+
 #define vec_push_back(ptr,val) do{\
-    if(ptr[-1]==ptr[-2]){\
-        ptr=ptr-2; \
-        ptr=(typeof(*ptr)*)(realloc(ptr,sizeof(typeof(*ptr))*(ptr[0]*2))); \
-        ptr[0]=ptr[0]*2; \
-        ptr=ptr+2;\
+    if(get_size_ptr_val(ptr)==get_cap_ptr_val(ptr)){\
+        size_t* header=(size_t*)ptr-2; \
+        header=(size_t*)realloc(header,2*sizeof(size_t)+sizeof(typeof(*ptr))*(get_cap_ptr_val(ptr)*2)); \
+        header[0]=header[0]*2; \
     }\
-    ptr[ptr[-1]]=val; \
-    ptr[-1]++;\
+    ptr[get_size_ptr_val(ptr)]=val; \
+    (*(get_size_ptr(ptr)))++;\
 }while(0); 
 
 #define vec_pop_back(ptr)\
 do{\
-    ptr[-1]--; \
-    if(ptr[-1]==0){\
+    (*get_size_ptr(ptr))--; \
+    if(get_size_ptr_val(ptr)==0){\
         ptr=ptr-2;\
         free(ptr); \
     }\
@@ -36,15 +48,17 @@ do{\
  
 #define front(ptr) ptr[0]
 
-#define back(ptr) ptr[ptr[-1]-1]
+#define back(ptr) ptr[get_size_ptr_val(ptr)-1]
 
 
-#define vec_init(ptr,capacity)\
-do{\
-    ptr=(typeof(*ptr)*)(malloc(sizeof(typeof(*ptr))*(capacity+2))); \
-    ptr[0]=capacity; \
-    ptr[1]=0; \
-    ptr=ptr+2;\
-}while(0);
- 
+#define vec_init(type,capacity)({\
+    size_t cap=capacity;\
+    if (cap<0){cap=50;}\
+    size_t total_size=2*sizeof(size_t)+sizeof(cap*sizeof(type));\
+    size_t* init=(size_t *)(malloc(total_size));\
+    type* returner_ptr=(type*)(init+2); \
+    *get_cap_ptr(returner_ptr)=cap; \
+    *get_size_ptr(returner_ptr)=0; \
+    returner_ptr; \
+})
 #endif 
