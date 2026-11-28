@@ -29,8 +29,12 @@ size_t* size_header=(size_t *)ptr-1; \
 #define vec_push_back(ptr,val) do{\
     if(get_size_ptr_val(ptr)==get_cap_ptr_val(ptr)){\
         size_t* header=(size_t*)ptr-2; \
-        header=(size_t*)realloc(header,2*sizeof(size_t)+sizeof(typeof(*ptr))*(get_cap_ptr_val(ptr)*2)); \
-        header[0]=header[0]*2; \
+        size_t new_cap=get_cap_ptr_val(ptr)*2; \
+        size_t* new_header=(size_t*)realloc(header,2*sizeof(size_t)+sizeof(typeof(*ptr))*new_cap); \
+        if(new_header==NULL){abort();} \
+        header=new_header; \
+        header[0]=new_cap; \
+        ptr=(typeof(ptr))((size_t *)header+2);\
     }\
     ptr[get_size_ptr_val(ptr)]=val; \
     (*(get_size_ptr(ptr)))++;\
@@ -54,7 +58,7 @@ do{\
 #define vec_init(type,capacity)({\
     size_t cap=capacity;\
     if (cap<0){cap=50;}\
-    size_t total_size=2*sizeof(size_t)+sizeof(cap*sizeof(type));\
+    size_t total_size=2*sizeof(size_t)+cap*sizeof(type);\
     size_t* init=(size_t *)(malloc(total_size));\
     type* returner_ptr=(type*)(init+2); \
     *get_cap_ptr(returner_ptr)=cap; \
